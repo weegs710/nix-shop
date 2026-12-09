@@ -8828,5 +8828,18 @@
   "date": "2026-12-01",
   "channel": "nixos-unstable",
   "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io="
+ },
+ {
+  "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
+  "date": "2026-12-03",
+  "channel": "release",
+  "release": "26.11",
+  "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI="
+ },
+ {
+  "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+  "date": "2026-12-06",
+  "channel": "nixos-unstable",
+  "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA="
  }
 ]
