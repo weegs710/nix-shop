@@ -8847,5 +8847,11 @@
   "date": "2026-12-09",
   "channel": "nixos-unstable",
   "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y="
+ },
+ {
+  "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+  "date": "2026-12-13",
+  "channel": "nixos-unstable",
+  "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A="
  }
 ]
