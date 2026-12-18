@@ -2,7 +2,7 @@
 
 Run **any version of any package**, without installing it. The command is `shop`.
 
-> **Important**: This is a hobbyist project and I'm learning as I go. If something is broken or stupid, that's why. It's all FOSS, so take the whole thing or steal bits of it.
+> **Note**: It's all FOSS, so take the whole thing or steal bits of it.
 
 > **Requirements**: Nix, and a nix-index database. If `nix-locate rg` prints something, you're set.
 
@@ -199,3 +199,7 @@ comma is reimplemented rather than copied, and nix-index is called off `PATH`, s
 ## Website
 
 https://weegs.dev
+
+## Support
+
+https://ko-fi.com/weegs710dev
