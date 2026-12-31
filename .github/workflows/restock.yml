@@ -126,6 +126,16 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
+
+      - name: Fetch OpenSSH
+        # The deploy keys are ssh-mldsa44-ed25519, which the runner's own ssh cannot read.
+        run: |
+          out=$(nix build --no-link --print-out-paths \
+            "github:NixOS/nixpkgs/0a961f2ba865a8881a7689536f72d7a37a9b0c9b#openssh^out")
+          "$out/bin/ssh" -V
+          echo "SSH=$out/bin/ssh" >> "$GITHUB_ENV"
+
       - name: Push main to the mirrors
         env:
           CODEBERG_KEY: ${{ secrets.CODEBERG_DEPLOY_KEY }}
@@ -142,7 +152,7 @@ jobs:
 
           failed=0
           mirror() {
-            GIT_SSH_COMMAND="ssh -i $dir/$1 -o IdentitiesOnly=yes -o UserKnownHostsFile=$dir/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes" \
+            GIT_SSH_COMMAND="$SSH -F none -i $dir/$1 -o IdentitiesOnly=yes -o UserKnownHostsFile=$dir/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes" \
               git push "$2" main:refs/heads/main || failed=1
           }
           mirror codeberg git@codeberg.org:weegs710/nix-shop.git
